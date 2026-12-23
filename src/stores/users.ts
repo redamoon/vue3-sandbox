@@ -1,8 +1,13 @@
 import { defineStore } from 'pinia'
 
+type User = {
+  id?: number
+  name?: string
+}
+
 export const useUsersStore = defineStore('users', {
   state: () => ({
-    user: {}
+    user: {} as User
   }),
   getters: {
     getUser: ({ user }) => user
@@ -10,7 +15,7 @@ export const useUsersStore = defineStore('users', {
   actions: {
     async fetchUser() {
       try {
-        const res = await fetch('https://jsonplaceholder.typicode.com/users/1')
+        await fetch('https://jsonplaceholder.typicode.com/users/1')
           .then((response) => response.json())
           .then((data) => data)
         const dummy = { id: 1, name: 'dummy' }
