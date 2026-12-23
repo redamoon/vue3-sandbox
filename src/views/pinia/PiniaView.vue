@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 import { onMounted } from 'vue'
 import { useCounterStore } from '@/stores/counter'
 import { useUsersStore } from '@/stores/users'
@@ -26,7 +26,7 @@ export default {
     console.log('mounted')
     // this.usersStore.fetchUser()
     console.log(this.user)
-    if (this.user === 1) return // IDが1の場合はreturn
+    if ((this.user as unknown) === 1) return // IDが1の場合はreturn
     console.log('idが一致しない')
   }
 }

@@ -1,9 +1,7 @@
-import type { StorybookConfig } from '@storybook/vue3-vite'
+import { defineMain } from '@storybook/vue3-vite/node'
 
-const config: StorybookConfig = {
+export default defineMain({
   framework: '@storybook/vue3-vite',
   stories: ['../src/**/*.stories.@(js|ts)'],
-  addons: ['@storybook/addon-controls']
-}
-
-export default config
+  addons: ['@storybook/addon-docs']
+})

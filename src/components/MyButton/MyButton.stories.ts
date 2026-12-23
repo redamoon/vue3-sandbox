@@ -1,24 +1,9 @@
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import MyButton from '@/components/MyButton/MyButton.vue'
-import type { Meta, StoryObj } from '@storybook/vue3'
 
-type Story = StoryObj<typeof MyButton>
-
-type Args = {
-  label: string
-  variant: string
-  size: string
-}
-// 共通化
-const meta: Meta<typeof MyButton> = {
+const meta = {
   title: 'MyButton',
   component: MyButton,
-  render: (args: Args) => ({
-    components: { MyButton },
-    setup() {
-      return { args }
-    },
-    template: "<MyButton v-bind='args' />"
-  }),
   args: {
     label: 'ボタン',
     variant: 'secondary',
@@ -38,6 +23,8 @@ const meta: Meta<typeof MyButton> = {
       options: ['small', 'medium', 'large']
     }
   }
-}
-export const Default: Story = {}
+} satisfies Meta<typeof MyButton>
+
 export default meta
+type Story = StoryObj<typeof meta>
+export const Default: Story = {}
