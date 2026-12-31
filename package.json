@@ -51,7 +51,7 @@
   },
   "overrides": {
     "postcss": "^8.5.35",
-    "glob": "^15.0.10",
+    "glob": "^15.0.14",
     "minimatch": "^11.0.25",
     "editorconfig": "^4.0.3"
   }
